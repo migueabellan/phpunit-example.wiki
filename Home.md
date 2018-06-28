@@ -1,11 +1,11 @@
-# Proceso
+# Ejemplo de uso phpunit con integración continua en Travis CI
 
-## Crear un proyecto con phpunit
+### Crear un proyecto con phpunit
 ```sh
 $ composer require phpunit/phpunit
 ```
 
-## Crear el fichero tests/MyTest.php
+### Crear el fichero tests/MyTest.php
 ```sh
 <?php
  
@@ -27,4 +27,16 @@ class MyTest extends TestCase
         $this->assertEquals(0, count($stack));
     }
 }
+```
+
+### Crear el fichero .travis.yml
+```sh
+language: php
+php:
+ - 7.1
+before_script:
+ - composer self-update
+ - composer install --no-interaction
+script: 
+ - vendor/bin/phpunit tests/MyTest.php
 ```
